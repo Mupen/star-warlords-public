@@ -2,7 +2,7 @@
   "id": "star-warlords",
   "title": "Star Warlords",
   "description": "Experimental fleet, ship and squadron sheets for manual playtesting.",
-  "version": "0.2.11",
+  "version": "0.2.12",
   "compatibility": {
     "minimum": "12.331",
     "maximum": "14"
@@ -15,7 +15,8 @@
     "styles/dice.css",
     "styles/initiative.css",
     "styles/hud.css",
-    "styles/combat.css"
+    "styles/combat.css",
+    "styles/commands.css"
   ],
   "languages": [
     {
@@ -42,5 +43,5 @@
   },
   "url": "https://github.com/Mupen/star-warlords-public",
   "manifest": "https://github.com/Mupen/star-warlords-public/releases/latest/download/system.json",
-  "download": "https://github.com/Mupen/star-warlords-public/releases/download/v0.2.11/star-warlords.zip"
+  "download": "https://github.com/Mupen/star-warlords-public/releases/download/v0.2.12/star-warlords.zip"
 }
