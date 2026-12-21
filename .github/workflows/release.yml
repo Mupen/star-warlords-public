@@ -1,0 +1,25 @@
+name: Release Foundry package
+on:
+  push:
+    branches: [main]
+    paths: [system.json]
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency: release
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Publish matching manifest and system archive
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          version=$(jq -er '.version | select(test("^[0-9]+[.][0-9]+[.][0-9]+$"))' system.json)
+          unzip -p star-warlords.zip system.json | cmp - system.json
+          test "$(jq -r .download system.json)" = "https://github.com/$GITHUB_REPOSITORY/releases/download/v$version/star-warlords.zip"
+          gh release create "v$version" system.json star-warlords.zip --target "$GITHUB_SHA" --title "Star Warlords $version" --notes "Install or update through Foundry VTT using https://github.com/$GITHUB_REPOSITORY/releases/latest/download/system.json"
